@@ -20,7 +20,7 @@ pageClass: admin-cookbook-env-vars
 | | : `public` Forces all pages to become public | |
 | | : `private` Forces all pages to become private | |
 | `FORMAT_NODE_LOG` | If `false`, Output server log as JSON. (Enabled only when `NODE_ENV=production`) | `true` |
-| `CHECK_CONFIGURATION_VALUE_STRICTLY` | If `true`, GROWI stops at startup when an environment variable has a value that does not match its type. If `false`, invalid values fall back to their defaults and a warning is logged. | `true` |
+| `CHECK_CONFIGURATION_VALUE_STRICTLY` | If `true`, GROWI stops at startup when an environment variable has a value that does not match its type. If `false`, invalid values are read the same way as in v8.0.x and earlier, and a warning is logged. | `true` |
 | `USER_UPPER_LIMIT` | (TBD) | |
 | `MIN_PASSWORD_LENGTH` | Minimum password length that users can set. | 8 |
 | `DEFAULT_EMAIL_PUBLISHED` | Default setting for publishing new user email addresses. | `true` |

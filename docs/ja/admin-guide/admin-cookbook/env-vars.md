@@ -19,7 +19,7 @@ pageClass: admin-cookbook-env-vars
 | | : `public` 全てのページを強制的にパブリックにします。 | |
 | | : `private` 全てのページを強制的に非公開にします。 | |
 | `FORMAT_NODE_LOG` |  `false`の場合、サーバーログを JSON 形式で出力します。(`NODE_ENV=production` の時のみ可能) | `true` |
-| `CHECK_CONFIGURATION_VALUE_STRICTLY` | `true` の場合、型に合わない値の環境変数があると起動を停止します。`false` の場合、不正な値は既定値に置き換えられ、警告がログに出力されます。 | `true` |
+| `CHECK_CONFIGURATION_VALUE_STRICTLY` | `true` の場合、型に合わない値の環境変数があると起動を停止します。`false` の場合、不正な値は v8.0.x 以前と同じ読み方で読まれ、警告がログに出力されます。 | `true` |
 | `USER_UPPER_LIMIT` | (TBD) | |
 | `MIN_PASSWORD_LENGTH` | ユーザーが設定可能なパスワードの最短文字数 | 8 |
 | `DEFAULT_EMAIL_PUBLISHED` | 新規作成されたユーザーのデフォルトの email 公開設定 | `true` |
