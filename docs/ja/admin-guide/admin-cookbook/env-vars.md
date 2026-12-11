@@ -19,6 +19,7 @@ pageClass: admin-cookbook-env-vars
 | | : `public` 全てのページを強制的にパブリックにします。 | |
 | | : `private` 全てのページを強制的に非公開にします。 | |
 | `FORMAT_NODE_LOG` |  `false`の場合、サーバーログを JSON 形式で出力します。(`NODE_ENV=production` の時のみ可能) | `true` |
+| `CHECK_CONFIGURATION_VALUE_STRICTLY` | `true` の場合、型に合わない値の環境変数があると起動を停止します。`false` の場合、不正な値は v8.0.x 以前と同じ読み方で読まれ、警告がログに出力されます。 | `true` |
 | `USER_UPPER_LIMIT` | (TBD) | |
 | `MIN_PASSWORD_LENGTH` | ユーザーが設定可能なパスワードの最短文字数 | 8 |
 | `DEFAULT_EMAIL_PUBLISHED` | 新規作成されたユーザーのデフォルトの email 公開設定 | `true` |
@@ -43,8 +44,8 @@ pageClass: admin-cookbook-env-vars
 | | : `mongodb` MongoDB の GridFS　機能を使用します。 (別途の設定は不要です。) | |
 | | : `local` ローカルのファイルシステムを使用します。 (別途の設定は不要です。) | |
 | | : `none` ファイルアップロードを無効にします。  | |
-| `MAX_FILE_SIZE` | アップロード可能なファイルサイズ上限（bytes）。 | `Infinity` |
-| `FILE_UPLOAD_TOTAL_LIMIT` | アップロードファイルの総容量の上限（bytes） | `Infinity` |
+| `MAX_FILE_SIZE` | アップロード可能なファイルサイズ上限（bytes）。 | 上限なし（未設定のまま） |
+| `FILE_UPLOAD_TOTAL_LIMIT` | アップロードファイルの総容量の上限（bytes） | 上限なし（未設定のまま） |
 | `S3_OBJECT_ACL` | オブジェクト ACL。([参考: 既定 ACL](https://docs.aws.amazon.com/ja_jp/AmazonS3/latest/userguide/acl-overview.html#canned-acl))<br />無効化する場合は `private` をセットしてください。**(推奨)** | `public-read` |
 | `S3_LIFETIME_SEC_FOR_TEMPORARY_URL` | 署名付きURLのキャッシュを保持する期間(秒数) | 120 |
 | `GCS_API_KEY_JSON_PATH` |  [GCP API 認証用のサービスアカウントキー](https://cloud.google.com/iam/docs/creating-managing-service-account-keys) を含む JSON ファイルのパス | |
@@ -69,6 +70,11 @@ pageClass: admin-cookbook-env-vars
 | `ELASTICSEARCH_REINDEX_ON_BOOT` | システム起動時にインデックスを再作成する | `false` |
 | `ELASTICSEARCH_REQUEST_TIMEOUT` | Elasticsearch サーバーへのリクエストに対するタイムアウト(msec) | 8000 |
 | `ELASTICSEARCH_REJECT_UNAUTHORIZED` | HTTPS スキーマでの接続時に証明書の検証を行うかどうか | `false` |
+| `GROWI_ATTACHMENT_EXTRACTOR_URI` | 添付ファイルの本文を取り出す抽出サービス (attachment-text-extractor) の URI。トークンと合わせて設定すると、添付ファイルの全文検索が有効になります。セットアップ方法は[こちら](/ja/admin-guide/management-cookbook/setup-attachment-search.html)。 | |
+| `GROWI_ATTACHMENT_EXTRACTOR_SERVICE_TOKEN` | 抽出サービスへの認証に使うトークン。抽出サービス側の `ATTACHMENT_EXTRACTOR_SERVICE_TOKEN` と同じ値を設定します。 | |
+| `GROWI_ATTACHMENT_EXTRACTOR_TIMEOUT_MS` | 抽出サービスへの 1 回の要求を待つ時間 (msec) | 90000 |
+| `GROWI_ATTACHMENT_EXTRACTOR_MAX_FILE_SIZE_BYTES` | 抽出サービスへ送る添付ファイルの最大サイズ (bytes)。これより大きい添付ファイルは検索対象になりません。 | 52428800 |
+| `ATTACHMENT_EXTRACTOR_USES_ONLY_ENV_VARS_FOR_SOME_OPTIONS` | `true` の場合、添付ファイルの全文検索の設定 (上の 4 つ) はローカル DB の値を参照せず、環境変数の値のみを参照します。 | `false` |
 | **外部システム連携オプション** | | |
 | `REDIS_URI` | 接続する Redis サーバーの URI (Redis を MongoDB の代わりにセッションストアとして利用する場合に設定してください） | |
 | `NCHAN_URI` | 接続する Nginx [Nchan](https://nchan.io/) サーバーの URI | |
@@ -105,10 +111,12 @@ pageClass: admin-cookbook-env-vars
 | `AI_USES_ONLY_ENV_VARS_FOR_SOME_OPTIONS` | `true` の場合、接続設定（AI 機能の有効化・プロバイダの有効化・API キー）はローカル DB の値を参照せず、環境変数の値のみを参照します。 | `false` |
 | `AI_MODEL_CATALOG_REFRESH_ON_STARTUP` | `true` の場合、起動時にモデルカタログを更新します。 | `false` |
 | `AI_MODEL_CATALOG_REFRESH_CRON_SCHEDULE` | モデルカタログを定期更新するスケジュールを cron 形式で指定します。空にすると定期更新を無効化します。 | `0 4 * * *` |
-| `AI_SUGGEST_PATH_AGENT_PROVIDER_OPTIONS` | パス候補提案（suggest-path）のエージェント専用に、モデルの providerOptions を JSON で上書き指定します。空の場合はモデルカタログの設定がそのまま使われます。<br>例: `{"openai":{"reasoningEffort":"minimal"}}` |  |
+| `AI_SUGGEST_PATH_AGENT_PROVIDER_OPTIONS` | パス候補提案（suggest-path）のエージェント専用に、モデルの providerOptions を JSON で上書き指定します。未設定の場合はモデルカタログの設定がそのまま使われます。<br>例: `{"openai":{"reasoningEffort":"minimal"}}` |  |
 | `AI_TOOLS_SUGGEST_PATH_AGENTIC_SEARCH_LIMIT` | パス候補提案のエージェントが 1 回の検索で取得するページ数の上限。 | 5 |
 | `AI_TOOLS_SUGGEST_PATH_AGENTIC_CHILD_LISTING_LIMIT` | パス候補提案のエージェントが子ページ一覧を取得する際の件数上限。 | 5 |
 | `AI_TOOLS_SUGGEST_PATH_AGENTIC_TIMEOUT_MS` | パス候補提案のエージェント処理のタイムアウト（ミリ秒）。 | 60000 |
+| **Change Proposal オプション** | | |
+| `CHANGE_PROPOSAL_ENABLED` | `false` の場合、Change Proposal の書き込み機能を無効にします。管理画面で値を保存している場合は、管理画面の値が優先されます。 | `true` |
 | **管理設定を上書きする環境変数** | | |
 | `APP_SITE_URL_USES_ONLY_ENV_VARS` | `true` の場合、サイト URL の設定値はローカル DB の値を参照せず、環境変数の値のみを参照します。 | `false` |
 | `FILE_UPLOAD_USES_ONLY_ENV_VAR_FOR_FILE_UPLOAD_TYPE` |`true` の場合、ファイルアップロードタイプの設定値はローカル DB の値を参照せず、環境変数の値のみを参照します。|`false`|
