@@ -111,10 +111,12 @@ pageClass: admin-cookbook-env-vars
 | `AI_USES_ONLY_ENV_VARS_FOR_SOME_OPTIONS` | `true` の場合、接続設定（AI 機能の有効化・プロバイダの有効化・API キー）はローカル DB の値を参照せず、環境変数の値のみを参照します。 | `false` |
 | `AI_MODEL_CATALOG_REFRESH_ON_STARTUP` | `true` の場合、起動時にモデルカタログを更新します。 | `false` |
 | `AI_MODEL_CATALOG_REFRESH_CRON_SCHEDULE` | モデルカタログを定期更新するスケジュールを cron 形式で指定します。空にすると定期更新を無効化します。 | `0 4 * * *` |
-| `AI_SUGGEST_PATH_AGENT_PROVIDER_OPTIONS` | パス候補提案（suggest-path）のエージェント専用に、モデルの providerOptions を JSON で上書き指定します。空の場合はモデルカタログの設定がそのまま使われます。<br>例: `{"openai":{"reasoningEffort":"minimal"}}` |  |
+| `AI_SUGGEST_PATH_AGENT_PROVIDER_OPTIONS` | パス候補提案（suggest-path）のエージェント専用に、モデルの providerOptions を JSON で上書き指定します。未設定の場合はモデルカタログの設定がそのまま使われます。<br>例: `{"openai":{"reasoningEffort":"minimal"}}` |  |
 | `AI_TOOLS_SUGGEST_PATH_AGENTIC_SEARCH_LIMIT` | パス候補提案のエージェントが 1 回の検索で取得するページ数の上限。 | 5 |
 | `AI_TOOLS_SUGGEST_PATH_AGENTIC_CHILD_LISTING_LIMIT` | パス候補提案のエージェントが子ページ一覧を取得する際の件数上限。 | 5 |
 | `AI_TOOLS_SUGGEST_PATH_AGENTIC_TIMEOUT_MS` | パス候補提案のエージェント処理のタイムアウト（ミリ秒）。 | 60000 |
+| **Change Proposal オプション** | | |
+| `CHANGE_PROPOSAL_ENABLED` | `false` の場合、Change Proposal の書き込み機能を無効にします。管理画面で値を保存している場合は、管理画面の値が優先されます。 | `true` |
 | **管理設定を上書きする環境変数** | | |
 | `APP_SITE_URL_USES_ONLY_ENV_VARS` | `true` の場合、サイト URL の設定値はローカル DB の値を参照せず、環境変数の値のみを参照します。 | `false` |
 | `FILE_UPLOAD_USES_ONLY_ENV_VAR_FOR_FILE_UPLOAD_TYPE` |`true` の場合、ファイルアップロードタイプの設定値はローカル DB の値を参照せず、環境変数の値のみを参照します。|`false`|

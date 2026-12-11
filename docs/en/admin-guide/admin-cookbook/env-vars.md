@@ -110,10 +110,12 @@ pageClass: admin-cookbook-env-vars
 | `AI_USES_ONLY_ENV_VARS_FOR_SOME_OPTIONS` | When `true`, the connection settings (enabling the AI feature, enabling providers, and API keys) reference only the environment variable values, not the values in the local DB. | `false` |
 | `AI_MODEL_CATALOG_REFRESH_ON_STARTUP` | When `true`, refreshes the model catalog on startup. | `false` |
 | `AI_MODEL_CATALOG_REFRESH_CRON_SCHEDULE` | Specifies the schedule for periodically refreshing the model catalog in cron format. Leave empty to disable periodic refresh. | `0 4 * * *` |
-| `AI_SUGGEST_PATH_AGENT_PROVIDER_OPTIONS` | Overrides the model's providerOptions for the path suggestion (suggest-path) agent only, as JSON. When empty, the model catalog's options are used as-is.<br>Example: `{"openai":{"reasoningEffort":"minimal"}}` |  |
+| `AI_SUGGEST_PATH_AGENT_PROVIDER_OPTIONS` | Overrides the model's providerOptions for the path suggestion (suggest-path) agent only, as JSON. When unset, the model catalog's options are used as-is.<br>Example: `{"openai":{"reasoningEffort":"minimal"}}` |  |
 | `AI_TOOLS_SUGGEST_PATH_AGENTIC_SEARCH_LIMIT` | Maximum number of pages the path suggestion agent retrieves per search. | 5 |
 | `AI_TOOLS_SUGGEST_PATH_AGENTIC_CHILD_LISTING_LIMIT` | Maximum number of entries the path suggestion agent retrieves when listing child pages. | 5 |
 | `AI_TOOLS_SUGGEST_PATH_AGENTIC_TIMEOUT_MS` | Timeout (in milliseconds) for the path suggestion agent's processing. | 60000 |
+| **Change Proposal options** | | |
+| `CHANGE_PROPOSAL_ENABLED` | If `false`, disables Change Proposal writes. If a value has been saved in the admin page, the saved value takes precedence. | `true` |
 | **Option (Overwritable in admin page)** | | |
 | `APP_SITE_URL_USES_ONLY_ENV_VARS` | Prioritize env vars over values in DB for Site URL | `false` |
 | `FILE_UPLOAD_USES_ONLY_ENV_VAR_FOR_FILE_UPLOAD_TYPE` | Prioritize env var over value in DB for File Upload Type | `false` |
