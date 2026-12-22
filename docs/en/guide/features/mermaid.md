@@ -18,17 +18,18 @@ flowchart LR
 
 ### Example 2
 
+To let the timeline follow GROWI’s light and dark modes, leave the Mermaid theme unset.
+
 ~~~~
 ``` mermaid
-%%{init: { 'logLevel': 'debug', 'theme': 'forest' } }%%
-    timeline
-        title History of Social Media Platform
-          2002 : LinkedIn
-          2004 : Facebook : Google
-          2005 : Youtube
-          2006 : Twitter
-          2007 : Tumblr
-          2008 : Instagram
-          2010 : Pinterest
+timeline
+    title History of Social Media Platform
+      2002 : LinkedIn
+      2004 : Facebook : Google
+      2005 : Youtube
+      2006 : Twitter
+      2007 : Tumblr
+      2008 : Instagram
+      2010 : Pinterest
 ```
 ~~~~
