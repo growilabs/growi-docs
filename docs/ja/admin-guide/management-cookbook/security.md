@@ -106,4 +106,4 @@ LDAP / OAuth（Google、GitHub） / OIDC / SAML の初回ログインには、�
 
 - LDAP: [検索フィルターやグループ検索フィルター](/ja/admin-guide/management-cookbook/ldap.html)で絞れます。
 - SAML: `Attribute-based Login Control` のルール（環境変数 `SAML_ABLC_RULE`）で、属性による制限ができます。ルールを設定しなければ制限されません。
-- Google / GitHub / OIDC: GROWI 側で絞る指定はありません。
+- Google / GitHub / OIDC: GROWI 側で絞る指定はありません。認証先で認証に成功した人は、誰でも `Active` のアカウントが作られます。

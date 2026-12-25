@@ -106,4 +106,4 @@ Therefore, restrict who can log in on the side of the authentication provider (y
 
 - LDAP: You can narrow down users with the [search filter or group search filter](/en/admin-guide/management-cookbook/ldap.html).
 - SAML: You can restrict logins by attribute with an `Attribute-based Login Control` rule (environment variable `SAML_ABLC_RULE`). Without a rule, there is no restriction.
-- Google / GitHub / OIDC: GROWI has no setting to restrict who can log in.
+- Google / GitHub / OIDC: GROWI has no setting to restrict who can log in. Anyone who authenticates successfully with the provider gets an `Active` account.
