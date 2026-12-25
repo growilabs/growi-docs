@@ -19,6 +19,7 @@ This table can also be used to reset passwords, delete or suspend accounts, and 
   - User pending approval
   - Accounts in this status cannot log in.
   - If the registration restriction is set to "Restrict" in the ID/Password authentication mechanism setting in the security settings, the newly registered user will have this status until the administrator approves the account.
+  - Users created by the first login with [external authentication](/en/admin-guide/management-cookbook/security.html#external-authentication) become Active regardless of this setting.
   - In order for the account to be valid, "Approve" must be executed in the same table.
 - Suspended
   - A user who has been suspended by the administrator.

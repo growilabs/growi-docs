@@ -71,6 +71,10 @@ ROM ユーザーについては[こちら](/ja/admin-guide/management-cookbook/u
 
 #### 登録の制限
 
+::: warning
+登録の制限は、[外部認証](/ja/admin-guide/management-cookbook/security.html#外部認証)の初回ログインには適用されません。
+:::
+
 - `公開 (だれでも登録可能)`
   - ユーザー登録画面から ID/Password で新規登録ができます。
 
@@ -92,3 +96,14 @@ ROM ユーザーについては[こちら](/ja/admin-guide/management-cookbook/u
 - `非公開 (登録には管理者による招待が必要)`
   - ユーザー登録画面から ID/Password で新規登録できなくなります。
   - 新規ユーザーを登録するには[新規ユーザーの仮発行](/ja/admin-guide/management-cookbook/user-management.html#%E6%96%B0%E8%A6%8F%E3%83%A6%E3%83%BC%E3%82%B5%E3%82%99%E3%83%BC%E3%81%AE%E4%BB%AE%E7%99%BA%E8%A1%8C)から招待してください。
+
+### 外部認証
+
+LDAP / OAuth（Google、GitHub） / OIDC / SAML の初回ログインには、登録の制限が適用されません。許可するメールアドレスの指定も適用されません。
+登録の制限が `制限` や `非公開` でも、アカウントは管理者の承認や招待なしで `Active` の状態で作成されます。
+
+そのため、ログインできる人は認証先（ディレクトリサービスや ID プロバイダー）の側で絞ってください。GROWI 側の指定は、認証方式によって次のとおりです。
+
+- LDAP: [検索フィルターやグループ検索フィルター](/ja/admin-guide/management-cookbook/ldap.html)で絞れます。
+- SAML: `Attribute-based Login Control` のルール（環境変数 `SAML_ABLC_RULE`）で、属性による制限ができます。ルールを設定しなければ制限されません。
+- Google / GitHub / OIDC: GROWI 側で絞る指定はありません。認証先で認証に成功した人は、誰でも `Active` のアカウントが作られます。

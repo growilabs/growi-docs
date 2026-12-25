@@ -71,6 +71,10 @@ For more about ROM users, please refer to [here](/en/admin-guide/management-cook
 
 #### Register limitation
 
+::: warning
+The register limitation does not apply to the first login with [external authentication](/en/admin-guide/management-cookbook/security.html#external-authentication).
+:::
+
 - `Open (Anyone can register)`
   - New registrations can be made with ID/Password from the user registration screen.
 
@@ -92,3 +96,14 @@ For more about ROM users, please refer to [here](/en/admin-guide/management-cook
 - `Closed (Invitation Only)`
   - The user will not be able to register a new user with ID/Password from the user registration screen.
   - To register a new user, please [Temporary issuance of a new user](/en/admin-guide/management-cookbook/user-management.html#user-table).
+
+### External authentication
+
+The register limitation does not apply to the first login with LDAP, OAuth (Google, GitHub), OIDC, or SAML. The list of permitted email addresses does not apply either.
+Even if the register limitation is `Restricted` or `Closed`, the account is created as `Active` without approval or an invitation from an administrator.
+
+Therefore, restrict who can log in on the side of the authentication provider (your directory service or identity provider). The settings available in GROWI depend on the method.
+
+- LDAP: You can narrow down users with the [search filter or group search filter](/en/admin-guide/management-cookbook/ldap.html).
+- SAML: You can restrict logins by attribute with an `Attribute-based Login Control` rule (environment variable `SAML_ABLC_RULE`). Without a rule, there is no restriction.
+- Google / GitHub / OIDC: GROWI has no setting to restrict who can log in. Anyone who authenticates successfully with the provider gets an `Active` account.
