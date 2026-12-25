@@ -4,6 +4,9 @@
 
 Registering an LDAP server allows users to login via LDAP.
 
+The account of a person who logs in with LDAP for the first time is activated immediately, regardless of the [register limitation](/en/admin-guide/management-cookbook/security.html#external-authentication).
+Restrict who can log in on the LDAP server side, or with the search filter or group search filter described below.
+
 ## LDAP Server Settings
 
 1. Access the Security Settings page (/admin/security) on the administration page and open the LDAP tag in the Authentication Mechanism Settings.
